@@ -6,7 +6,7 @@ class Avaliacao:
         #criando atributo validavel com property
     @property
     def nota(self): #getter
-        return (f"Anota é {self._nota}")
+        return (f"A nota é {self._nota} na disciplina {self.disciplina}")
 
     @nota.setter
     def nota(self,valor):#setter
