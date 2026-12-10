@@ -10,7 +10,7 @@ class Diario:
     @escrever.setter
     def escrever(self,msg):
       self.__segredos.append(msg)
-      #print(f"o Segredo foi escrito com sucesso ")
+      #6print(f"o Segredo foi escrito com sucesso ")
 
     def ler(self,senha):
       if senha == "123":
