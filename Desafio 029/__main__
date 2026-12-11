@@ -1,0 +1,15 @@
+from Diario import *
+
+def main():
+
+ d1=Diario()
+ 
+ d1.escrever=" msg 1"
+ d1.escrever="mgs 2 "
+ d1.ler("123")
+
+ print(d1.__dict__)
+
+
+if __name__=="__main__":
+   main()     
