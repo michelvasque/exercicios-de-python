@@ -2,7 +2,7 @@ from classes import *
 def main():
 
  a1=Analisador()
- a1.analisar(p)
+ a1.analisar(None)
  
 
 
