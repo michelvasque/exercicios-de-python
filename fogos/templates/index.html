@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show de Fogos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080d20;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 20px 45px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #007bff;
+            z-index: 10;
+        }
+
+        button:hover {
+            background: #0056b3;
+            transform: scale(1.08);
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="fogos"></canvas>
+
+    <button onclick="iniciarFogos()">
+        🎆 SOLTAR FOGOS!
+    </button>
+
+    <script>
+        const canvas = document.getElementById("fogos");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particulas = [];
+
+        function criarExplosao(x, y) {
+            const cores = [
+                "#ff0000", "#ffff00", "#00ff00",
+                "#00ffff", "#ff00ff", "#ffffff",
+                "#ff8800"
+            ];
+
+            const cor = cores[
+                Math.floor(Math.random() * cores.length)
+            ];
+
+            for (let i = 0; i < 100; i++) {
+                const angulo = Math.random() * Math.PI * 2;
+                const velocidade = Math.random() * 6 + 2;
+
+                particulas.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angulo) * velocidade,
+                    vy: Math.sin(angulo) * velocidade,
+                    vida: 100,
+                    cor: cor
+                });
+            }
+        }
+
+        function lancarFoguete() {
+            const x = Math.random() * canvas.width;
+            const destinoY = Math.random() * canvas.height * 0.5 + 50;
+
+            let y = canvas.height;
+
+            const intervalo = setInterval(() => {
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(x, y, 3, 3);
+
+                y -= 12;
+
+                if (y <= destinoY) {
+                    clearInterval(intervalo);
+                    criarExplosao(x, y);
+                }
+            }, 20);
+        }
+
+        function animar() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particulas.length - 1; i >= 0; i--) {
+                const p = particulas[i];
+
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.04;
+                p.vida--;
+
+                ctx.globalAlpha = p.vida / 100;
+                ctx.fillStyle = p.cor;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (p.vida <= 0) {
+                    particulas.splice(i, 1);
+                }
+            }
+
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animar);
+        }
+
+        animar();
+
+        function iniciarFogos() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    lancarFoguete();
+                }, i * 250);
+            }
+        }
+
+        window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+
+</body>
+</html>
