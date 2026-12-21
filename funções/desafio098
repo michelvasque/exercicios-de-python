@@ -1,0 +1,22 @@
+def contador(ini,fim,pas):
+
+ ''' for i in range(0,11):
+    print(i)
+
+  for i in range(0,10):
+      print(10-i)  '''
+
+ if(pas<0):
+   for i in range(fim,ini-1,pas):
+     print(i," ",end="") 
+ else:   
+
+     for i in range(ini,fim+1 ,pas):
+      print(i," ",end="")
+
+ 
+
+ini=int(input('Digite o primeiro numero :'))
+seg=int(input('Digite o segundo numero :'))
+pas=int(input('Digite o passo numero :'))
+contador(ini,seg,pas)      
