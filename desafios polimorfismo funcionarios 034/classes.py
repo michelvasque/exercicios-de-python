@@ -44,5 +44,5 @@ class gerente(funcionario):
         pass
 
     def calcular_bonus(self):
-        return self.salario*0.15
+        return (self.salario*0.15)
             

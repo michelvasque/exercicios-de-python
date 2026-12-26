@@ -13,8 +13,4 @@ def main():
 if __name__=="__main__":
     main()    
 
-    fogos/
-│
-├── app.py
-└── templates/
-    └── index.html
+    
