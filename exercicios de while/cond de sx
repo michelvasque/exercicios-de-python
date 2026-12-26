@@ -1,0 +1,6 @@
+sexo="A"
+
+while sexo != "M"and sexo !="F" :
+    sexo=str(input('digite novamente').upper())
+    print(sexo)
+print(f"Voce digitou :{sexo} o programa acabou")    

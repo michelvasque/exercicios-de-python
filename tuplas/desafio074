@@ -1,0 +1,15 @@
+import random
+tupla=[]
+valor=0
+menor=99999
+maior=0
+for cont in range(0,5):
+
+ valor=random.randint(1,5)
+ tupla.append(valor)
+
+
+ 
+print(tupla)
+print('O minimo da tupla é :',min(tupla))
+print('o máximo da tupla é :',max(tupla))

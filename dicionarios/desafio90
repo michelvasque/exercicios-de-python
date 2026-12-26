@@ -1,0 +1,12 @@
+aluno={}
+
+aluno['nome']=input("Digite o nome:" )
+aluno['idade']=input(f"Digite a idade do aluno {aluno['nome']}")
+aluno['media']=float(input("Digite a média do aluno :"))
+
+if(aluno['media']>=7):
+
+ print(f"{aluno['nome']} tem a idade {aluno['idade']} e o aluno está Aprovado")
+
+else:
+ print(f"{aluno['nome']} tem a idade {aluno['idade']} e o aluno está Reprovado")

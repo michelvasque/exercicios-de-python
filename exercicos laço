@@ -1,0 +1,22 @@
+
+'''for cont in range(0,5):
+ if(cont==1 or cont==4):
+  print("pega a moeda")
+ else: 
+  print("passo e pula")
+ cont+=1
+print ("passo e pega a maçã") '''
+
+'''n=input('Digite sua senha:')
+c=1
+for c in range(0,4):
+    if(n!="123"):
+        print(f"senha incorreta , você mais {3-c+1} tentattivas")
+        if (c==2) :
+           print("Última chance, se errar vai ocorrer o bloqueio")
+        n=input('Digite sua senha:')
+       
+    else:
+        c=4
+        print  ("senha correta !!")  
+        break  ''''''
