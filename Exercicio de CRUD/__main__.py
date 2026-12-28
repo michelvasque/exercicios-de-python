@@ -14,6 +14,9 @@ def exibir_menu():
 
 
 def main():
+
+ #cadastro_em_massa()
+
  #chama a função criar banco em crud.py
  if not criar_banco():
   print ("Algum problema aconteceu ao criar o banco")
@@ -23,12 +26,13 @@ def main():
  
  while True:
   exibir_menu()
-  opcao=input("Escolha a opção desejada").strip()
+  opcao=input("Escolha a opção desejada:").strip()
 
   match opcao:
     case "1":
       if not cadastrar_pessoa():
         print("[ERRO] não foi possível cadastrar a pessoa ")
+     
     case "2":
       if not listar_pessoa():
         print("[ERRO] não foi possível mostrar a listagem ")
