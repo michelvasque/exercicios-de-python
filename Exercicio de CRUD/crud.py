@@ -62,7 +62,7 @@ def cadastrar_pessoa()-> bool:
        return False 
 
 def listar_pessoa()->bool:
-    nome=str(input("Digite o nome para busca ou deixe vazio para buscar todos os nomes"))
+    nome=str(input("Digite o nome para busca ou deixe vazio para buscar todos os nomes :"))
     if not nome:
         with sqlite3.connect(NOME_BANCO)as db:
          
@@ -71,24 +71,70 @@ def listar_pessoa()->bool:
          cur.execute("SELECT * FROM pessoas")
          print("-----Essas são todas as pessoas encontradas ------")
          for i in cur:
-          print(f"---> {i['nome']} com  :{i['altura']} de altura")
+          print(f"--->id:{i['cod']} --- nome: {i['nome']} --- altura: :{i['altura']} ")
          return True
-    else:  
-       with sqlite3.connect(NOME_BANCO)as db:
-         db.row_factory=sqlite3.Row
-         cur=db.cursor()
-         cur.execute("SELECT * FROM pessoas WHERE nome like ?",(f"%{nome}%",)) 
-        #print(cur[0])
-         for i in cur :
-          print(f"A pessoa encontrada foi : {i['nome']} com a altura de {i['altura']}")          
-         return True
+    
 
 
 def atualiza_pessoa()->bool:
-   pass
+   print("Antes de atualizar algum dado primeiro liste as pessoas")
+   opcao=int(input("Pressione 1 para listar as pessoas"))
+   if opcao == 1:
+      listar_pessoa()
+      ident=int(input("Digite o id da pessoa que vai ser modificado:"))
+      print("--"*15)
+      nome=str(input("Digite o novo nome :"))
+      print("--"*15)
+      altura=input("digite a nova altura:")
+      print(f"Os dados alterados ficaram : nome:{nome} , altura :{altura}")
+   
+   try: 
+
+         with sqlite3.connect(NOME_BANCO)as db:       
+            db.row_factory=sqlite3.Row
+            cur=db.cursor()
+            cur.execute("UPDATE pessoas SET nome = ? , altura = ? WHERE cod = ?",(nome,altura,ident))
+            print("Dados atualizados com sucesso")
+            return True
+
+   except sqlite3.Error as erro:
+    print("Erro ao atualizar no banco ", erro) 
+       
+
 
 def excluir_pessoa()->bool:
    pass
 
 def buscar_pessoa_por_nome()->bool:
-   pass
+   print ("------ Busca por nome -----")
+   termo=input("Digite o nome (ou parte dele) para buscar :")
+   if not termo:
+      print("nenhum termo informado ")
+      return False
+
+   try:
+      with sqlite3.connect(NOME_BANCO) as db:
+         db.row_factory=sqlite3.Row
+         cur=db.cursor()
+         cur.execute("SELECT cod, nome, altura FROM pessoas WHERE nome LIKE ? ORDER BY nome ;",(f"%{termo}%",))
+         print("aqui1")
+
+         
+
+
+         if not cur:
+            print("[AVISO] nenhuma pessoa cadastrada no banco com esse valor")
+            
+            return True
+         
+         for i in cur:
+            print('-'*10)
+            print(f" id:{i['cod']}, nome:{i['nome']} , altura:{i['altura']}")
+            print('-'*10)
+            
+            
+         return True    
+         
+   except sqlite3.Error as erro:
+      print("ERRO , falha ao buscar no banco ",erro)   
+      return False
