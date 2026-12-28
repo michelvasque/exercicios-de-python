@@ -37,7 +37,7 @@ def cadastrar_pessoa()-> bool:
  
     altura=float(input("Digite a altura:").strip().replace(",","."))
     if not altura:
-       print("[ERRO], altura é obriatória")
+       print("[ERRO], altura é obrigatória")
        return False
     try:
           alt=float(altura)
@@ -62,7 +62,27 @@ def cadastrar_pessoa()-> bool:
        return False 
 
 def listar_pessoa()->bool:
-  pass
+    nome=str(input("Digite o nome para busca ou deixe vazio para buscar todos os nomes"))
+    if not nome:
+        with sqlite3.connect(NOME_BANCO)as db:
+         
+         db.row_factory=sqlite3.Row
+         cur=db.cursor()
+         cur.execute("SELECT * FROM pessoas")
+         print("-----Essas são todas as pessoas encontradas ------")
+         for i in cur:
+          print(f"---> {i['nome']} com  :{i['altura']} de altura")
+         return True
+    else:  
+       with sqlite3.connect(NOME_BANCO)as db:
+         db.row_factory=sqlite3.Row
+         cur=db.cursor()
+         cur.execute("SELECT * FROM pessoas WHERE nome like ?",(f"%{nome}%",)) 
+        #print(cur[0])
+         for i in cur :
+          print(f"A pessoa encontrada foi : {i['nome']} com a altura de {i['altura']}")          
+         return True
+
 
 def atualiza_pessoa()->bool:
    pass
